@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>ANIMWOLF</title>
+<style>
+:root{--bg:#090914;--panel:#121326;--panel2:#191b35;--line:#292b4d;--text:#f4f4ff;--muted:#9b9dbb;--violet:#8c72ff;--cyan:#55d9ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#24204b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1100px;margin:auto;padding:22px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px;font-size:20px}.wolf{width:39px;height:39px}.wolf path,.wolf polygon{stroke:#a99aff;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}.status{font-size:11px;color:#a8f2e7;border:1px solid #315e63;border-radius:20px;padding:7px 11px;letter-spacing:1px}
+h1{font-size:clamp(28px,6vw,45px);line-height:1.08;margin:0 0 12px;letter-spacing:-1.5px}.gradient{background:linear-gradient(90deg,#b9aaff,#5bdced);background-clip:text;color:transparent}.sub{color:var(--muted);line-height:1.6;max-width:620px;margin:0 0 26px}
+.searchbar{display:flex;gap:9px;background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:15px;margin-bottom:28px}.searchbar input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:8px}.primary,.secondary{border:0;border-radius:11px;padding:11px 16px;font-weight:750}.primary{background:linear-gradient(120deg,#8065f7,#4eafd5);color:#fff}.secondary{background:#222440;border:1px solid #393b62}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}.sectionhead h2{font-size:16px;letter-spacing:.5px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{background:linear-gradient(145deg,#17182e,#101120);border:1px solid var(--line);border-radius:17px;padding:17px;text-align:left;min-height:145px;transition:.2s}.tile:active{transform:scale(.98)}.tile:hover{border-color:#7164c7}.tileicon{width:42px;height:42px;border-radius:13px;background:#29264b;display:grid;place-items:center;margin-bottom:14px}.tileicon svg{width:23px;height:23px;stroke:#b9adff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile strong{display:block;font-size:14px;margin-bottom:5px}.tile small{color:var(--muted);font-size:11px;line-height:1.4}
+.page{display:none}.page.active{display:block}.back{background:none;border:0;color:#b9adff;padding:5px 0 20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}.upload{border:1px dashed #55527e;border-radius:15px;padding:24px;text-align:center;background:#15162a}.upload input{display:none}.upload label{display:inline-block;background:#292747;padding:10px 15px;border-radius:10px;margin-top:12px;cursor:pointer}.preview{max-width:100%;max-height:310px;border-radius:12px;margin-top:15px;display:none}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.note{font-size:12px;color:var(--muted);line-height:1.55}.results{display:grid;gap:11px;margin-top:16px}.character{display:flex;gap:13px;padding:12px;background:#191a31;border:1px solid var(--line);border-radius:13px;cursor:pointer}.character img{width:76px;height:94px;object-fit:cover;border-radius:9px;background:#292b45}.character b{display:block;margin:4px 0 6px}.character small{color:var(--muted)}.detailimg{width:110px;height:140px;object-fit:cover;border-radius:12px;float:left;margin:0 15px 10px 0}.detail:after{content:"";display:block;clear:both}.detail p{color:#c4c5d8;line-height:1.6;font-size:13px}.detail a{color:#9e91ff}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0d0e1bea;backdrop-filter:blur(15px);border-top:1px solid #252642;display:flex;justify-content:center;gap:clamp(24px,8vw,90px);padding:12px 10px calc(12px + env(safe-area-inset-bottom));z-index:5}.bottom button{background:none;border:0;color:#8587a8;font-size:10px;display:grid;justify-items:center;gap:5px}.bottom button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7}.bottom button.active{color:#b7aaff}.empty{color:var(--muted);text-align:center;padding:25px 8px}.error{color:#ff9caa;font-size:12px}.tag{display:inline-block;background:#282449;color:#c8bfff;border-radius:20px;padding:5px 9px;font-size:10px;margin:3px 3px 3px 0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:160px}.app{padding-top:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand">
+    <svg class="wolf" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 8 18 14 24 8 30 14 41 8 37 29 24 41 11 29Z"/><path d="m14 20 10 5 10-5M18 31l6-4 6 4M20 16l4 5 4-5"/></svg>
+    <span>ANIMWOLF</span>
+  </div>
+  <span class="status">SYSTEM ONLINE</span>
+</header>
+
+<main>
+<section id="homePage" class="page active">
+  <h1>Explore the <span class="gradient">Animeverse.</span></h1>
+  <p class="sub">Pusat pencarian karakter, anime, manga, dan informasi dari dunia animasi Jepang.</p>
+  <div class="searchbar"><input id="homeSearch" placeholder="Cari karakter atau anime..." autocomplete="off"><button class="primary" id="homeSearchBtn">Cari</button></div>
+  <div class="sectionhead"><h2>RECOGNITION SYSTEM</h2><span class="hint">CORE MODULES</span></div>
+  <div class="grid">
+    <button class="tile" onclick="showPage('scannerPage')"><span class="tileicon"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg></span><strong>Character Scanner</strong><small>Unggah gambar karakter untuk tahap identifikasi.</small></button>
+    <button class="tile" onclick="showPage('databasePage')"><span class="tileicon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><strong>Character Database</strong><small>Cari profil karakter dari database AniList.</small></button>
+    <button class="tile" onclick="showPage('scenePage')"><span class="tileicon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></span><strong>Anime Scene</strong><small>Modul pencarian adegan akan dikembangkan.</small></button>
+    <button class="tile" onclick="showPage('mangaPage')"><span class="tileicon"><svg viewBox="0 0 24 24"><path d="M3 5c4-2 7-1 9 1v15c-2-2-5-3-9-1zM21 5c-4-2-7-1-9 1v15c2-2 5-3 9-1z"/></svg></span><strong>Manga / Manhwa</strong><small>Modul pencarian panel akan dikembangkan.</small></button>
+  </div>
+  <div class="sectionhead"><h2>YOUR WORKSPACE</h2></div>
+  <div class="grid">
+    <button class="tile" onclick="showPage('collectionPage')"><span class="tileicon"><svg viewBox="0 0 24 24"><path d="M5 4h14v17l-7-4-7 4z"/></svg></span><strong>Collection</strong><small>Koleksi dan daftar tersimpan.</small></button>
+    <button class="tile" onclick="showPage('historyPage')"><span class="tileicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span><strong>Search History</strong><small>Riwayat pencarian selama sesi ini.</small></button>
+  </div>
+</section>
+
+<section id="scannerPage" class="page">
+  <button class="back" onclick="showPage('homePage')">← Kembali ke dashboard</button>
+  <h1>Character <span class="gradient">Scanner</span></h1>
+  <p class="sub">Pilih gambar karakter untuk menyiapkan proses identifikasi.</p>
+  <div class="panel">
+    <div class="upload">
+      <div style="font-size:14px;font-weight:700">UPLOAD CHARACTER IMAGE</div>
+      <p class="note">Format JPG, PNG, atau WEBP · Maksimal 10 MB</p>
+      <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
+      <label for="imageInput">Pilih gambar</label>
+      <img id="imagePreview" class="preview" alt="Pratinjau gambar">
+    </div>
+    <div class="row"><button class="secondary" id="removeImage">Hapus gambar</button><button class="primary" id="prepareScan">Prepare Scan</button></div>
+    <p id="scanMessage" class="note">Status: sistem pengenalan gambar otomatis belum terhubung. Tombol Prepare Scan hanya memeriksa gambar yang dipilih.</p>
+  </div>
+</section>
+
+<section id="databasePage" class="page">
+  <button class="back" onclick="showPage('homePage')">← Kembali ke dashboard</button>
+  <h1>Character <span class="gradient">Database</span></h1>
+  <p class="sub">Telusuri karakter anime menggunakan database AniList.</p>
+  <div class="searchbar"><input id="characterSearch" placeholder="Contoh: Sung Jin-Woo..." autocomplete="off"><button class="primary" id="characterSearchBtn">Search</button></div>
+  <div id="searchStatus" class="note">Masukkan nama karakter untuk memulai pencarian.</div>
+  <div id="characterResults" class="results"></div>
+  <div id="characterDetail" class="panel detail" style="display:none"></div>
+</section>
+
+<section id="scenePage" class="page"><button class="back" onclick="showPage('homePage')">← Kembali</button><h1>Anime <span class="gradient">Scene</span></h1><div class="panel"><p>Fitur pencarian adegan anime belum terhubung. Modul ini nantinya membutuhkan layanan pencocokan gambar seperti Trace.moe.</p></div></section>
+<section id="mangaPage" class="page"><button class="back" onclick="showPage('homePage')">← Kembali</button><h1>Manga <span class="gradient">Finder</span></h1><div class="panel"><p>Fitur pencarian panel manga/manhwa belum terhubung. Identifikasi chapter memerlukan layanan pencocokan panel khusus.</p></div></section>
+<section id="collectionPage" class="page"><button class="back" onclick="showPage('homePage')">← Kembali</button><h1>Your <span class="gradient">Collection</span></h1><div class="panel"><p class="note">Fitur koleksi belum tersedia.</p></div></section>
+<section id="historyPage" class="page"><button class="back" onclick="showPage('homePage')">← Kembali</button><h1>Search <span class="gradient">History</span></h1><div class="panel" id="historyList"><p class="note">Belum ada pencarian di sesi ini.</p></div></section>
+</main>
+</div>
+
+<nav class="bottom">
+<button class="active" data-page="homePage" onclick="showPage('homePage')"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button data-page="databasePage" onclick="showPage('databasePage')"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Explore</button>
+<button data-page="scannerPage" onclick="showPage('scannerPage')"><svg viewBox="0 0 24 24"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><circle cx="12" cy="11" r="3"/></svg>Scanner</button>
+</nav>
+
+<script>
+const pages=['homePage','scannerPage','databasePage','scenePage','mangaPage','collectionPage','historyPage'];
+function showPage(id){
+  pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));
+  document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const imageInput=document.getElementById('imageInput'),preview=document.getElementById('imagePreview');
+let imageURL=null;
+imageInput.addEventListener('change',()=>{
+  const file=imageInput.files[0];document.getElementById('scanMessage').textContent='';
+  if(!file)return;
+  if(file.size>10*1024*1024){document.getElementById('scanMessage').textContent='File terlalu besar. Maksimal 10 MB.';imageInput.value='';return;}
+  if(imageURL)URL.revokeObjectURL(imageURL);
+  imageURL=URL.createObjectURL(file);preview.src=imageURL;preview.style.display='block';
+  document.getElementById('scanMessage').textContent='Gambar berhasil dimuat. Pengenalan otomatis belum terhubung.';
+});
+document.getElementById('removeImage').onclick=()=>{imageInput.value='';preview.removeAttribute('src');preview.style.display='none';if(imageURL)URL.revokeObjectURL(imageURL);imageURL=null;document.getElementById('scanMessage').textContent='Gambar dihapus.'};
+document.getElementById('prepareScan').onclick=()=>{document.getElementById('scanMessage').textContent=imageInput.files.length?'Gambar siap digunakan. Namun AI character recognition belum terintegrasi.':'Pilih gambar terlebih dahulu.'};
+
+const query=`query ($search: String) {
+  Page(page: 1, perPage: 18) {
+    characters(search: $search, sort: SEARCH_MATCH) {
+      id
+      name { full native }
+      image { large }
+      description(asHtml: false)
+      siteUrl
+      media(perPage: 6, sort: POPULARITY_DESC) {
+        nodes {
+          id
+          type
+          title { romaji english }
+          siteUrl
+          coverImage { medium }
+        }
+      }
+    }
+  }
+}`;
+const results=document.getElementById('characterResults'),status=document.getElementById('searchStatus'),detail=document.getElementById('characterDetail');
+let history=[];
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function plain(s=''){return String(s).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();}
+async function searchCharacters(term){
+  term=term.trim();if(!term){status.textContent='Masukkan nama karakter terlebih dahulu.';return;}
+  showPage('databasePage');results.innerHTML='';detail.style.display='none';status.textContent='Menghubungkan ke AniList...';
+  history.unshift(term);history=history.slice(0,12);document.getElementById('historyList').innerHTML=history.map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+  try{
+    const response=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query,variables:{search:term}})});
+    const payload=await response.json();
+    if(!response.ok||payload.errors)throw new Error(payload.errors?.[0]?.message||`HTTP ${response.status}`);
+    const chars=payload.data.Page.characters||[];
+    status.textContent=chars.length?`${chars.length} hasil ditemukan.`:'Tidak ada karakter yang cocok.';
+    if(!chars.length)return;
+    chars.forEach(ch=>{
+      const card=document.createElement('div');card.className='character';
+      const img=document.createElement('img');img.src=ch.image?.large||'';img.alt='';
+      const info=document.createElement('div');const name=document.createElement('b');name.textContent=ch.name?.full||'Unknown';
+      const native=document.createElement('small');native.textContent=ch.name?.native||'';
+      info.append(name,native);card.append(img,info);card.onclick=()=>showCharacter(ch);results.append(card);
+    });
+  }catch(err){status.textContent='Pencarian gagal.';results.innerHTML=`<p class="error">${esc(err.message)}<br>Periksa koneksi internet lalu coba lagi.</p>`;}
+}
+function showCharacter(ch){
+  const media=ch.media?.nodes||[];
+  const links=media.map(m=>`<span class="tag">${esc(m.type||'MEDIA')}: ${esc(m.title?.english||m.title?.romaji||'Untitled')}</span>`).join(' ');
+  detail.innerHTML=`<img class="detailimg" src="${esc(ch.image?.large||'')}" alt=""><h2>${esc(ch.name?.full||'Unknown')}</h2><div class="note">${esc(ch.name?.native||'')}</div><p>${esc(plain(ch.description||'Deskripsi tidak tersedia.')).slice(0,1500)}</p><h3>Related media</h3>${links||'<p class="note">Tidak ada media terkait yang tersedia.</p>'}<p><a href="${esc(ch.siteUrl||'#')}" target="_blank" rel="noopener">Buka profil AniList ↗</a></p>`;
+  detail.style.display='block';detail.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('characterSearchBtn').onclick=()=>searchCharacters(document.getElementById('characterSearch').value);
+document.getElementById('characterSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchCharacters(e.target.value)});
+document.getElementById('homeSearchBtn').onclick=()=>{const q=document.getElementById('homeSearch').value;document.getElementById('characterSearch').value=q;searchCharacters(q)};
+document.getElementById('homeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('homeSearchBtn').click()});
+</script>
+</body>
+</html>
